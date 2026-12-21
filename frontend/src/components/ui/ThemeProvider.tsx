@@ -4,23 +4,27 @@ import * as React from "react";
 
 type Theme = "light" | "dark";
 
+// Eski "theme" anahtarı varsayılan koyu temayı kaydediyordu; yeni tasarım açık başlar.
+const STORAGE_KEY = "filtre_theme";
+
 type ThemeContextValue = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
 };
 
 const ThemeContext = React.createContext<ThemeContextValue>({
-  theme: "dark",
+  theme: "light",
   setTheme: () => undefined,
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = React.useState<Theme>("dark");
+  const [theme, setThemeState] = React.useState<Theme>("light");
 
   React.useEffect(() => {
+    // Aşağıdaki effect anahtarın üzerine yazmadan önce oku
+    const stored = window.localStorage.getItem(STORAGE_KEY);
     const timer = window.setTimeout(() => {
-      const stored = window.localStorage.getItem("theme");
-      setThemeState(stored === "light" ? "light" : "dark");
+      setThemeState(stored === "dark" ? "dark" : "light");
     }, 0);
 
     return () => window.clearTimeout(timer);
@@ -30,7 +34,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
-    window.localStorage.setItem("theme", theme);
+    window.localStorage.setItem(STORAGE_KEY, theme);
   }, [theme]);
 
   const setTheme = React.useCallback((nextTheme: Theme) => {

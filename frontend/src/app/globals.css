@@ -3,44 +3,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* ── FiltreLAB design system ───────────────────────────── */
-  --ink-100: #0e0d0b;
-  --ink-90: #161512;
-  --ink-70: #2a2823;
-  --ink-50: #56524a;
-  --ink-30: #8f8a80;
-  --ink-10: #c9c4ba;
-  --paper: #efece4;
-  --brass: #d9b65c;
-  --brass-hot: #efce75;
-  --brass-deep: #876130;
-  --verdict-buy: #6a8a78;
-  --verdict-caution: #c79366;
-  --verdict-wait: #6a665d;
-  --easing-curtain: cubic-bezier(0.16, 1, 0.3, 1);
+  /* ── FiltreLAB tasarım sistemi: gri kâğıt / siyah mürekkep ──
+     İsimler (brass, serif, mono...) eski bileşenlerle uyum için korunuyor. */
+  --ink-100: #e0e0e0;
+  --ink-90: #d6d6d6;
+  --ink-70: #0101013d;
+  --ink-50: #5e5e5e;
+  --ink-30: #4a4a4a;
+  --ink-10: #262626;
+  --paper: #010101;
+  --brass: #010101;
+  --brass-hot: #2b2b2b;
+  --brass-deep: #01010199;
+  --on-accent: #f1f1f1;
+  --verdict-buy: #17613c;
+  --verdict-caution: #8f3f08;
+  --verdict-wait: #4f4f4f;
+  --easing-curtain: cubic-bezier(0.165, 0.84, 0.44, 1);
 
-  --font-serif-ui: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-mono-ui: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
-  --font-sans-ui: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+  --font-text: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-serif-ui: var(--font-text);
+  --font-mono-ui: var(--font-text);
+  --font-sans-ui: var(--font-text);
 
-  /* ── tema yüzeyleri (koyu = varsayılan) ───────────────── */
-  --bg-page: #0a0908;
-  --bg-deep: #0e0d0b;
-  --bg-raised: #161512;
-  --surface: rgba(20, 18, 14, 0.8);
-  --input-bg: rgba(20, 18, 14, 0.5);
-  --input-border: #2a2620;
-  --border-strong: #4a4338;
-  --page-grad: radial-gradient(ellipse 120% 80% at 50% 0%, #161512 0%, #0c0a08 100%);
+  --bg-page: #e0e0e0;
+  --bg-deep: #d3d3d3;
+  --bg-raised: #f1f1f1;
+  --surface: #e9e9e9;
+  --input-bg: transparent;
+  --input-border: #01010199;
+  --border-strong: #01010199;
+  --hover-wash: #0101010d;
 
   /* ── legacy tokens (henüz taşınmamış componentler için) ── */
-  --background: #0a0908;
-  --foreground: #efece4;
+  --background: #e0e0e0;
+  --foreground: #010101;
   --neon-blue: #60a5fa;
   --neon-purple: #c084fc;
   --neon-pink: #f472b6;
   --neon-green: #4ade80;
-  --bg-card: rgba(20, 18, 14, 0.8);
+  --bg-card: #e9e9e9;
   --glass-bg-start: rgba(255, 255, 255, 0.07);
   --glass-bg-end: rgba(255, 255, 255, 0.02);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -48,26 +51,31 @@
   --bento-shadow: rgba(0, 0, 0, 0.5);
 }
 
-/* ── AÇIK TEMA — html üzerinde .dark sınıfı yokken ──────── */
-html:not(.dark) {
-  --ink-100: #efece4;
-  --ink-90: #e7e1d4;
-  --ink-70: #d4ccba;
-  --ink-50: #a69d8a;
-  --ink-30: #7c7466;
-  --ink-10: #3c372d;
-  --paper: #262420;
-  --brass: #a07f37;
-  --brass-hot: #b8923f;
+/* ── KOYU TEMA ve açık sayfadaki siyah bölümler (.on-ink) ── */
+html.dark,
+.on-ink {
+  --ink-100: #010101;
+  --ink-90: #161616;
+  --ink-70: #f1f1f13d;
+  --ink-50: #9a9a9a;
+  --ink-30: #b4b4b4;
+  --ink-10: #dcdcdc;
+  --paper: #f1f1f1;
+  --brass: #f1f1f1;
+  --brass-hot: #d9d9d9;
+  --brass-deep: #f1f1f19e;
+  --on-accent: #010101;
+  --verdict-buy: #7fc9a2;
+  --verdict-caution: #eba06a;
+  --verdict-wait: #b4b4b4;
 
-  --bg-page: #efece4;
-  --bg-deep: #e6e0d2;
-  --bg-raised: #ffffff;
-  --surface: #fbf9f3;
-  --input-bg: #f2eee4;
-  --input-border: #cfc6b3;
-  --border-strong: #bfb49d;
-  --page-grad: radial-gradient(ellipse 120% 80% at 50% 0%, #f7f4ed 0%, #e6e0d2 100%);
+  --bg-page: #0b0b0b;
+  --bg-deep: #1a1a1a;
+  --bg-raised: #1a1a1a;
+  --surface: #141414;
+  --input-border: #f1f1f19e;
+  --border-strong: #f1f1f19e;
+  --hover-wash: #f1f1f112;
 }
 
 .dark {
@@ -104,9 +112,13 @@ body {
   transition: background-color 0.4s var(--easing-curtain);
 }
 
+.on-ink { background: #010101; color: #f1f1f1; }
+
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
 ::selection {
   background: var(--brass);
-  color: #1a1610;
+  color: var(--on-accent);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -114,21 +126,20 @@ body {
    ───────────────────────────────────────────────────────────── */
 .fl-page {
   min-height: 100vh;
-  background: var(--page-grad);
-  background-attachment: fixed;
+  background: var(--bg-page);
   color: var(--paper);
 }
 
-.fl-serif { font-family: var(--font-serif-ui); }
-.fl-mono { font-family: var(--font-mono-ui); }
+.fl-serif { font-family: var(--font-serif-ui); font-style: normal; font-weight: 400; letter-spacing: -0.045em; }
+.fl-mono { font-family: var(--font-mono-ui); font-weight: 600; letter-spacing: -0.005em; }
 .fl-sans { font-family: var(--font-sans-ui); }
 
 .fl-kicker {
   font-family: var(--font-mono-ui);
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  font-size: 11px;
-  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--ink-30);
 }
 
@@ -144,9 +155,10 @@ body {
 .fl-btn {
   font-family: var(--font-mono-ui);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 12px;
-  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -154,13 +166,14 @@ body {
   padding: 0.75rem 1.5rem;
   border-radius: 3px;
   cursor: pointer;
-  transition: all 0.3s var(--easing-curtain);
+  transition: background-color 0.35s, color 0.35s, border-color 0.35s, transform 0.12s;
 }
+.fl-btn:active:not(:disabled) { transform: scale(0.98); }
 .fl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .fl-btn-primary {
   background: var(--brass);
-  color: #1a1610;
+  color: var(--on-accent);
   border: 1px solid var(--brass);
 }
 .fl-btn-primary:hover:not(:disabled) {
@@ -197,9 +210,9 @@ body {
   align-items: center;
   font-family: var(--font-mono-ui);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 11px;
-  font-weight: 500;
+  letter-spacing: -0.005em;
+  font-size: 12px;
+  font-weight: 700;
   padding: 0.35rem 0.8rem;
   border-radius: 2px;
   border: 1px solid currentColor;
@@ -208,14 +221,16 @@ body {
 .fl-data-label {
   font-family: var(--font-mono-ui);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
+  letter-spacing: -0.005em;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--ink-30);
 }
 .fl-data-value {
   font-family: var(--font-serif-ui);
   font-size: 34px;
   line-height: 1.15;
+  letter-spacing: -0.045em;
   color: var(--paper);
 }
 
@@ -223,7 +238,7 @@ body {
   border-top: 1px solid var(--ink-70);
   transition: background 0.25s var(--easing-curtain);
 }
-.fl-row:hover { background: rgba(217, 182, 92, 0.04); }
+.fl-row:hover { background: var(--hover-wash); }
 
 .fl-divider { border-top: 1px solid var(--ink-70); }
 
@@ -621,7 +636,7 @@ body {
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
 ::-webkit-scrollbar-thumb {
-  background: var(--ink-70);
+  background: var(--ink-50);
   border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {

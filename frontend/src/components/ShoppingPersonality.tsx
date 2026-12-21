@@ -148,7 +148,7 @@ export function ShoppingPersonality({ result }: { result: AIAnalysisResult }) {
       {/* Kişiselleştirilmiş öneri ipucu */}
       <div
         className="mt-6 rounded-[3px] border px-6 py-5"
-        style={{ borderColor: "var(--brass-deep)", background: "rgba(217,182,92,0.04)" }}
+        style={{ borderColor: "var(--brass-deep)", background: "var(--hover-wash)" }}
       >
         <p className="fl-kicker mb-2">SANA ÖZEL ÖNERİ STRATEJİSİ</p>
         <p className="fl-sans text-[14px] leading-relaxed text-[var(--ink-10)]">

@@ -1,22 +1,20 @@
+import "./suzgec.css";
+import { Suzgec } from "@/components/landing/Suzgec";
+import { serif } from "@/components/landing/fonts";
 import { Navbar } from "@/components/ui/Navbar";
-import { HeroWave } from "@/components/ui/HeroWave";
-import { ProcessJourney } from "@/components/ui/ProcessJourney";
-import { StatsBar } from "@/components/ui/StatsBar";
-import { PremiumCTA } from "@/components/ui/PremiumCTA";
-import { SupportFeedback } from "@/components/ui/SupportFeedback";
 import { PersonalizedHome } from "@/components/ui/PersonalizedHome";
+import { SupportFeedback } from "@/components/ui/SupportFeedback";
 
 export default function Home() {
   return (
-    <main className="fl-page relative flex min-h-screen flex-col overflow-x-hidden">
+    <main className={`fl-page ${serif.variable} relative flex min-h-screen flex-col overflow-x-clip`}>
       <Navbar />
 
       <PersonalizedHome>
-        <HeroWave />
-        <ProcessJourney />
-        <StatsBar />
-        <PremiumCTA />
-        <SupportFeedback />
+        <Suzgec />
+        <div className="sz-after">
+          <SupportFeedback />
+        </div>
       </PersonalizedHome>
     </main>
   );

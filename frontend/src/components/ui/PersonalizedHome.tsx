@@ -107,7 +107,7 @@ export function PersonalizedHome({ children }: PersonalizedHomeProps) {
 
   if (loading) {
     return (
-      <div className="fl-page flex min-h-screen items-center justify-center">
+      <div className="sz-loading flex min-h-screen items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-[var(--brass)]" />
       </div>
     );

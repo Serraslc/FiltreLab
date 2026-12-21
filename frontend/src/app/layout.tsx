@@ -1,27 +1,19 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Archivo, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/ThemeProvider";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+// latin-ext: ş, ğ, İ harfleri için gerekli
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-space",
+const interTight = Inter_Tight({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -39,7 +31,7 @@ export default function RootLayout({
     <html
       lang="tr"
       suppressHydrationWarning
-      className={`dark ${cormorant.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable}`}
+      className={`${archivo.variable} ${interTight.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
         <ThemeProvider>

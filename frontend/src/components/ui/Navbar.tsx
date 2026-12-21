@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { User, Sun, Moon, LogOut, Heart, History, IdCard } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AuthModal } from "./AuthModal";
 import { useTheme } from "./ThemeProvider";
 import { getMe, logoutUser, type AuthUser } from "@/lib/apiClient";
 
-const MONTHS_TR = ["OCA", "ŞUB", "MAR", "NİS", "MAY", "HAZ", "TEM", "AĞU", "EYL", "EKİ", "KAS", "ARA"];
+const MONTHS_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 
 export function Navbar() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -18,6 +18,8 @@ export function Navbar() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [mounted, setMounted] = useState(false);
   const [today, setToday] = useState("");
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
   const { theme, setTheme } = useTheme();
   const router = useRouter();
 
@@ -28,6 +30,18 @@ export function Navbar() {
       setToday(`${d.getDate()} ${MONTHS_TR[d.getMonth()]} ${d.getFullYear()}`);
     }, 0);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // Aşağı kaydırırken gizlenir, yukarı kaydırınca geri gelir
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY.current) < 6) return;
+      setHidden(y > lastY.current && y > 80);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -70,34 +84,35 @@ export function Navbar() {
   const fullName = user ? `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.name : "";
 
   const iconBtn =
-    "flex items-center justify-center w-9 h-9 rounded-[3px] border border-[var(--border-strong)] text-[var(--ink-30)] transition-colors duration-300 hover:border-[var(--brass)] hover:text-[var(--brass)]";
+    "flex items-center justify-center w-11 h-11 rounded-[3px] border border-[var(--border-strong)] text-[var(--ink-30)] transition-colors duration-300 hover:bg-[var(--paper)] hover:text-[var(--bg-page)]";
 
   return (
     <>
       <motion.nav
         initial={{ y: -16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-50"
-        style={{ background: "var(--bg-deep)", borderBottom: "1px solid var(--ink-70)" }}
+        animate={{ y: hidden && !isProfileOpen ? "-100%" : 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.165, 0.84, 0.44, 1] }}
+        onFocusCapture={() => setHidden(false)}
+        className="fl-nav sticky top-0 z-50"
+        style={{ background: "var(--bg-page)" }}
       >
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-6">
+        <div className="flex h-16 items-center justify-between px-4 md:px-7">
           {/* Left — wordmark + tagline */}
           <Link href="/" className="flex items-baseline gap-3 group">
-            <span className="fl-serif italic text-[20px] text-[var(--paper)] transition-colors group-hover:text-[var(--brass)]">
+            <span className="text-[18px] font-bold tracking-[-0.04em] text-[var(--paper)] transition-opacity group-hover:opacity-65">
               FiltreLAB
             </span>
             <span className="hidden h-px w-5 bg-[var(--ink-70)] sm:inline-block" />
-            <span className="hidden fl-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-10)] sm:inline">
+            <span className="hidden fl-mono text-[12px] uppercase text-[var(--ink-10)] sm:inline">
               Akıllı Alışveriş Asistanı
             </span>
           </Link>
 
           {/* Right — live status + controls */}
           <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-2 fl-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-10)] sm:flex">
+            <span className="hidden items-center gap-2 fl-mono text-[12px] uppercase text-[var(--ink-10)] sm:flex">
               <span
-                className="inline-block h-1.5 w-1.5 rounded-full"
+                className="mn-blink inline-block h-1.5 w-1.5 rounded-full"
                 style={{ background: "var(--brass)" }}
               />
               Canlı{today && ` · ${today}`}
@@ -106,7 +121,7 @@ export function Navbar() {
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               aria-label="Temayı değiştir"
-              className={iconBtn}
+              className={`fl-theme ${iconBtn}`}
             >
               {mounted && theme !== "dark" ? (
                 <Moon className="h-[16px] w-[16px]" />
@@ -131,7 +146,7 @@ export function Navbar() {
                   <Link
                     href="/profile"
                     onClick={() => setIsProfileOpen(false)}
-                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[rgba(217,182,92,0.05)] hover:text-[var(--brass)]"
+                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[var(--hover-wash)] hover:text-[var(--brass)]"
                   >
                     <IdCard className="h-4 w-4" />
                     Profil Görüntüle
@@ -139,7 +154,7 @@ export function Navbar() {
                   <Link
                     href="/history"
                     onClick={() => setIsProfileOpen(false)}
-                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[rgba(217,182,92,0.05)] hover:text-[var(--brass)]"
+                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[var(--hover-wash)] hover:text-[var(--brass)]"
                   >
                     <History className="h-4 w-4" />
                     Analiz Geçmişi
@@ -147,14 +162,14 @@ export function Navbar() {
                   <Link
                     href="/favorites"
                     onClick={() => setIsProfileOpen(false)}
-                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[rgba(217,182,92,0.05)] hover:text-[var(--brass)]"
+                    className="flex items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--ink-10)] transition-colors hover:bg-[var(--hover-wash)] hover:text-[var(--brass)]"
                   >
                     <Heart className="h-4 w-4" />
                     Favoriler
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="mt-1 flex w-full items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--verdict-caution)] transition-colors hover:bg-[rgba(199,147,102,0.08)]"
+                    className="mt-1 flex w-full items-center gap-3 rounded-[3px] px-3 py-2.5 text-[13px] text-[var(--verdict-caution)] transition-colors hover:bg-[var(--hover-wash)]"
                   >
                     <LogOut className="h-4 w-4" />
                     Çıkış Yap
